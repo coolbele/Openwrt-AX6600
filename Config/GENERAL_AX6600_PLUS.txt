@@ -2,10 +2,6 @@
 # 注意：本文件会在 GENERAL_AX6600.txt 之后追加，必要时覆盖纯净版的 n 选项。
 
 # Docker / 容器（管理界面统一用 dockerman，避免与 luci-app-docker 重复）
-CONFIG_PACKAGE_luci-app-dockerman=y
-CONFIG_PACKAGE_dockerd=y
-CONFIG_PACKAGE_docker=y
-CONFIG_PACKAGE_docker-compose=y
 CONFIG_PACKAGE_tini=y
 CONFIG_PACKAGE_kmod-veth=y
 CONFIG_PACKAGE_kmod-ikconfig=y
@@ -53,8 +49,8 @@ CONFIG_PACKAGE_geoview=y
 #CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Trojan_Plus=y
 
 # OpenClash
-CONFIG_PACKAGE_luci-app-openclash=y
-CONFIG_PACKAGE_luci-compat=y
+#CONFIG_PACKAGE_luci-app-openclash=y
+#CONFIG_PACKAGE_luci-compat=y
 # OpenClash 及 nftset 依赖 dnsmasq-full，显式声明避免上游默认值变化时被 defconfig 静默丢弃
 CONFIG_PACKAGE_dnsmasq-full=y
 CONFIG_PACKAGE_dnsmasq=n
@@ -62,8 +58,8 @@ CONFIG_PACKAGE_dnsmasq_full_nftset=y
 CONFIG_PACKAGE_dnsmasq_full_ipset=n
 
 # AdGuard Home
-CONFIG_PACKAGE_luci-app-adguardhome=y
-CONFIG_PACKAGE_adguardhome=y
+#CONFIG_PACKAGE_luci-app-adguardhome=y
+#CONFIG_PACKAGE_adguardhome=y
 
 # 实用工具（对应源码由 Packages.sh 在 PLUS 版克隆）
 CONFIG_PACKAGE_luci-app-partexp=y
@@ -77,8 +73,6 @@ CONFIG_PACKAGE_luci-app-upnp=y
 # 动态域名解析（服务商定义是独立子包，不加则界面服务商列表为空）
 CONFIG_PACKAGE_luci-app-ddns=y
 CONFIG_PACKAGE_ddns-scripts-services=y
-CONFIG_PACKAGE_ddns-scripts-aliyun=y
-CONFIG_PACKAGE_ddns-scripts-dnspod=y
 CONFIG_PACKAGE_ddns-scripts-cloudflare=y
 
 # WireGuard 用户态工具与 LuCI 协议支持（issue #15 用户请求；
@@ -92,3 +86,57 @@ CONFIG_PACKAGE_kmod-usb-printer=y
 # p910nd 打印服务器及其管理界面
 CONFIG_PACKAGE_p910nd=y
 CONFIG_PACKAGE_luci-app-p910nd=y
+
+
+CONFIG_PACKAGE_wpad-openssl=y
+# 或者选择 wpad-openssl / wpad-mbedtls（如果空间紧张可用 wpad-mesh-mbedtls）
+
+# 2. 基础无线工具与 802.11s 支持
+CONFIG_PACKAGE_iw=y
+CONFIG_PACKAGE_wireless-tools=y
+
+# 3. 漫游与节点管理辅助（802.11k/v/r 支持与自动选路，可选）
+CONFIG_PACKAGE_usteer=y
+CONFIG_PACKAGE_dawn=y
+
+CONFIG_PACKAGE_luci-app-smartdns=y
+CONFIG_PACKAGE_luci-i18n-smartdns-zh-cn=y
+#CONFIG_PACKAGE_v2ray-geodata-updater=y
+#CONFIG_PACKAGE_luci-app-honk=y
+
+
+#CONFIG_PACKAGE_luci-app-dae=y
+#CONFIG_PACKAGE_luci-app-momo=y
+
+#CONFIG_PACKAGE_luci-app-nikki=y
+
+# 多拨、MSD Lite、WireGuard 与 AC 管理
+CONFIG_PACKAGE_luci-app-gecoosac=y
+CONFIG_PACKAGE_luci-app-mwan3=y
+CONFIG_PACKAGE_luci-i18n-mwan3-zh-cn=y
+CONFIG_PACKAGE_luci-app-syncdial=y
+CONFIG_PACKAGE_luci-app-msd_lite=y
+CONFIG_PACKAGE_luci-proto-wireguard=y
+CONFIG_PACKAGE_kmod-wireguard=y
+
+# 基础辅助插件与工具
+CONFIG_PACKAGE_luci-app-autoreboot=y
+CONFIG_PACKAGE_luci-app-socat=y
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-app-ddns=y
+CONFIG_PACKAGE_ddns-scripts-cloudflare=y
+CONFIG_PACKAGE_luci-app-ipsec-vpnd=y
+CONFIG_PACKAGE_luci-i18n-ipsec-vpnd-zh-cn=y
+CONFIG_PACKAGE_luci-app-wolultra=y
+CONFIG_PACKAGE_luci-app-vlmcsd=y
+CONFIG_PACKAGE_luci-app-cpufreq=y
+
+# 精简移除重型与冲突应用
+
+CONFIG_PACKAGE_luci-app-homeproxy=y
+#CONFIG_PACKAGE_luci-app-mosdns=y
+CONFIG_PACKAGE_luci-app-samba4=n
+CONFIG_PACKAGE_luci-app-mini-diskmanager=n
+CONFIG_PACKAGE_luci-app-partexp=n
+CONFIG_PACKAGE_luci-app-attendedsysupgrade=n
+CONFIG_PACKAGE_luci-app-wol=y
