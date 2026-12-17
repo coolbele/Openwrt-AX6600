@@ -2,6 +2,11 @@
 # 注意：本文件会在 GENERAL_AX6600.txt 之后追加，必要时覆盖纯净版的 n 选项。
 
 # Docker / 容器（管理界面统一用 dockerman，避免与 luci-app-docker 重复）
+CONFIG_KERNEL_BPF_EVENTS=y
+CONFIG_KERNEL_CGROUP_BPF=y
+CONFIG_PACKAGE_vmlinux-btf=y
+
+
 CONFIG_PACKAGE_tini=y
 CONFIG_PACKAGE_kmod-veth=y
 CONFIG_PACKAGE_kmod-ikconfig=y
