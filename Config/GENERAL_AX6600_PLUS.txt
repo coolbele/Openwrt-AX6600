@@ -4,7 +4,7 @@
 # Docker / 容器（管理界面统一用 dockerman，避免与 luci-app-docker 重复）
 #CONFIG_KERNEL_BPF_EVENTS=y
 #CONFIG_KERNEL_CGROUP_BPF=y
-CONFIG_PACKAGE_vmlinux-btf=y
+#CONFIG_PACKAGE_vmlinux-btf=y
 
 
 CONFIG_PACKAGE_tini=y
